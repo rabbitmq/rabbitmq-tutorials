@@ -34,10 +34,6 @@ func main() {
 	if err != nil {
 		log.Panicf("Failed to declare a queue: %v", err)
 	}
-	_, err = conn.Management().PurgeQueue(ctx, "rpc_queue")
-	if err != nil {
-		log.Printf("purge: %v", err)
-	}
 
 	responder, err := conn.NewResponder(ctx, rmq.ResponderOptions{
 		RequestQueue: "rpc_queue",

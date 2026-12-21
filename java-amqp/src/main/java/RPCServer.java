@@ -25,7 +25,6 @@ public class RPCServer {
         Connection connection = environment.connectionBuilder().uri(TutorialSupport.BROKER_URI).build();
         try (Management management = connection.management()) {
             management.queue().name(RPC_QUEUE_NAME).quorum().queue().declare();
-            management.queuePurge(RPC_QUEUE_NAME);
         }
 
         System.out.println(" [x] Awaiting RPC requests");
