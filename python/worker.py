@@ -3,7 +3,7 @@ import time
 
 import pika
 
-connection = pika.BlockingConnection(
+connection = pika.Connection(
     pika.ConnectionParameters(host="localhost"),
 )
 channel = connection.channel()
@@ -22,4 +22,8 @@ def callback(ch, method, properties, body):
 channel.basic_qos(prefetch_count=1)
 channel.basic_consume(queue="task_queue", on_message_callback=callback)
 
-channel.start_consuming()
+try:
+    while connection.is_open:
+        time.sleep(1)
+except KeyboardInterrupt:
+    connection.close()

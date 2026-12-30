@@ -1,12 +1,13 @@
 #!/usr/bin/env python
 import os
 import sys
+import time
 
 import pika
 
 
 def main():
-    connection = pika.BlockingConnection(
+    connection = pika.Connection(
         pika.ConnectionParameters(host="localhost"),
     )
     channel = connection.channel()
@@ -28,7 +29,11 @@ def main():
         auto_ack=True,
     )
 
-    channel.start_consuming()
+    try:
+        while connection.is_open:
+            time.sleep(1)
+    finally:
+        connection.close()
 
 
 if __name__ == "__main__":

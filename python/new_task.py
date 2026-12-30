@@ -3,7 +3,7 @@ import sys
 
 import pika
 
-connection = pika.BlockingConnection(
+connection = pika.Connection(
     pika.ConnectionParameters(host="localhost"),
 )
 channel = connection.channel()
