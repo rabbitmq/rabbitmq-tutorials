@@ -13,7 +13,7 @@ fun main(argv: Array<String>) {
     val connection = factory.newConnection()
     val channel = connection.createChannel()
 
-    channel.queueDeclare(Send.QUEUE_NAME, false, false, false, null)
+    channel.queueDeclare(Send.QUEUE_NAME, true, false, false, mapOf("x-queue-type" to "quorum"))
     val message = "Hello World!"
     channel.basicPublish("", Send.QUEUE_NAME, null, message.toByteArray(charset("UTF-8")))
     println(" [x] Sent '$message'")

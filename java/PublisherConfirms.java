@@ -39,7 +39,7 @@ public class PublisherConfirms {
             Channel ch = connection.createChannel();
 
             String queue = UUID.randomUUID().toString();
-            ch.queueDeclare(queue, false, false, true, null);
+            ch.queueDeclare(queue, false, true, true, null);
 
             ch.confirmSelect();
             long start = System.nanoTime();
@@ -58,7 +58,7 @@ public class PublisherConfirms {
             Channel ch = connection.createChannel();
 
             String queue = UUID.randomUUID().toString();
-            ch.queueDeclare(queue, false, false, true, null);
+            ch.queueDeclare(queue, false, true, true, null);
 
             ch.confirmSelect();
 
@@ -90,7 +90,7 @@ public class PublisherConfirms {
             Channel ch = connection.createChannel();
 
             String queue = UUID.randomUUID().toString();
-            ch.queueDeclare(queue, false, false, true, null);
+            ch.queueDeclare(queue, false, true, true, null);
 
             ch.confirmSelect();
 
@@ -137,7 +137,7 @@ public class PublisherConfirms {
             Channel ch = connection.createChannel();
 
             String queue = UUID.randomUUID().toString();
-            ch.queueDeclare(queue, false, false, true, null);
+            ch.queueDeclare(queue, false, true, true, null);
             ch.confirmSelect();
 
             ConcurrentNavigableMap<Long, String> outstandingConfirms = new ConcurrentSkipListMap<>();
@@ -190,7 +190,7 @@ public class PublisherConfirms {
             Channel ch = connection.createChannel();
 
             String queue = UUID.randomUUID().toString();
-            ch.queueDeclare(queue, false, false, true, null);
+            ch.queueDeclare(queue, false, true, true, null);
             ch.confirmSelect();
 
             LinkedList<Long> outstandingConfirms = new LinkedList<>();
