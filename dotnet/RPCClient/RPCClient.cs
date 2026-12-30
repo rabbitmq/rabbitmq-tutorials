@@ -84,7 +84,7 @@ public class RpcClient : IAsyncDisposable
                 cancellationToken.Register(() =>
                 {
                     _callbackMapper.TryRemove(correlationId, out _);
-                    tcs.SetCanceled();
+                    tcs.TrySetCanceled();
                 });
 
             return await tcs.Task;
@@ -124,7 +124,7 @@ public class Rpc
 
     private static async Task InvokeAsync(string n)
     {
-        var rpcClient = new RpcClient();
+        await using var rpcClient = new RpcClient();
         await rpcClient.StartAsync();
 
         Console.WriteLine(" [x] Requesting fib({0})", n);

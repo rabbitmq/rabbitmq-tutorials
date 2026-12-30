@@ -14,8 +14,8 @@ if (args.Length < 1)
 
 var factory = new ConnectionFactory { HostName = "localhost" };
 
-using var connection = await factory.CreateConnectionAsync();
-using var channel = await connection.CreateChannelAsync();
+await using var connection = await factory.CreateConnectionAsync();
+await using var channel = await connection.CreateChannelAsync();
 
 await channel.ExchangeDeclareAsync(exchange: "topic_logs", type: ExchangeType.Topic);
 

@@ -16,6 +16,6 @@ await producer.Send(new Message(Encoding.UTF8.GetBytes($"Hello, World")));
 Console.WriteLine(" [x] Sent 'Hello, World'");
 
 Console.WriteLine(" [x] Press any key to exit");
-Console.ReadKey();
+Console.ReadLine();
 await producer.Close();
 await streamSystem.Close();

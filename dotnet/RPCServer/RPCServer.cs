@@ -5,8 +5,8 @@ using System.Text;
 const string QUEUE_NAME = "rpc_queue";
 
 var factory = new ConnectionFactory { HostName = "localhost" };
-using var connection = await factory.CreateConnectionAsync();
-using var channel = await connection.CreateChannelAsync();
+await using var connection = await factory.CreateConnectionAsync();
+await using var channel = await connection.CreateChannelAsync();
 
 await channel.QueueDeclareAsync(queue: QUEUE_NAME, durable: true, exclusive: false,
     autoDelete: false, arguments: new Dictionary<string, object?> { { "x-queue-type", "quorum" } });
