@@ -205,8 +205,7 @@ async Task HandlePublishConfirmsAsynchronously()
         }
 
         Console.WriteLine($"{DateTime.Now} [WARNING] message sequence number {sequenceNumber} has been basic.return-ed");
-        // the broker also acks a returned message, so it is cleaned up by the ack handler
-        return Task.CompletedTask;
+        return Task.CompletedTask; // the broker also acks returned messages, the ack handler cleans up
     };
 
     channel.BasicAcksAsync += (sender, ea) => CleanOutstandingConfirms(ea.DeliveryTag, ea.Multiple);

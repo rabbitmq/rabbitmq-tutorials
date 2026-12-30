@@ -15,7 +15,7 @@ var producer = await Producer.Create(new ProducerConfig(streamSystem, "hello-str
 await producer.Send(new Message(Encoding.UTF8.GetBytes($"Hello, World")));
 Console.WriteLine(" [x] Sent 'Hello, World'");
 
-Console.WriteLine(" [x] Press any key to exit");
+Console.WriteLine(" Press [enter] to exit.");
 Console.ReadLine();
 await producer.Close();
 await streamSystem.Close();
