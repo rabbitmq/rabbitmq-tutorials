@@ -32,16 +32,16 @@ try
             break;
         case OutcomeState.Released:
             Console.Error.WriteLine($"Released message: {pr.Message.BodyAsString()}");
-            Environment.Exit(1);
-            break;
+            Environment.ExitCode = 1;
+            return;
         case OutcomeState.Rejected:
             Console.Error.WriteLine($"[Publisher] Message: {pr.Message.BodyAsString()} rejected with error: {pr.Outcome.Error}");
-            Environment.Exit(1);
-            break;
+            Environment.ExitCode = 1;
+            return;
         default:
             Console.Error.WriteLine($"Unexpected publish outcome: {pr.Outcome.State}");
-            Environment.Exit(1);
-            break;
+            Environment.ExitCode = 1;
+            return;
         }
 
         Console.WriteLine($" [x] Sent '{message}'");

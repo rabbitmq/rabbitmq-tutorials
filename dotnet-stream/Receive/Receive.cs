@@ -23,8 +23,8 @@ var consumer = await Consumer.Create(new ConsumerConfig(streamSystem, "hello-str
     }
 });
 
-Console.WriteLine(" [x] Press any key to exit");
-Console.ReadKey();
+Console.WriteLine(" Press [enter] to exit.");
+Console.ReadLine();
 
 await consumer.Close();
 await streamSystem.Close();

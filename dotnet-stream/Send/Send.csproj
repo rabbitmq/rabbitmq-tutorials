@@ -9,7 +9,7 @@
     </PropertyGroup>
 
     <ItemGroup>
-      <PackageReference Include="RabbitMQ.Stream.Client" Version="1.8.3" />
+      <PackageReference Include="RabbitMQ.Stream.Client" Version="1.14.0" />
     </ItemGroup>
 
 </Project>

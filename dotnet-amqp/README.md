@@ -14,7 +14,7 @@ End-to-end smoke tests (broker on `localhost`, management plugin used to reset `
 
 ## Requirements
 
-- [.NET 8 or .NET 10 SDK](https://dotnet.microsoft.com/download) (projects target `net8.0` and `net10.0`; use `-f net10.0` instead of `-f net8.0` in the commands below if you prefer)
+- [.NET 10 SDK](https://dotnet.microsoft.com/download) (projects target `net8.0` and `net10.0`, so building them requires the .NET 10 SDK; use `-f net10.0` instead of `-f net8.0` in the commands below if you prefer)
 - NuGet package: `RabbitMQ.AMQP.Client` (see each `.csproj`; restore runs automatically with `dotnet run` or `dotnet build`)
 
 ## Code

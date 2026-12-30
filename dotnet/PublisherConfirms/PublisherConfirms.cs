@@ -184,9 +184,9 @@ async Task HandlePublishConfirmsAsynchronously()
             semaphore.Release();
         }
 
-        if (outstandingConfirms.Count == 0 || confirmedCount == MESSAGE_COUNT)
+        if (confirmedCount == MESSAGE_COUNT)
         {
-            allMessagesConfirmedTcs.SetResult(true);
+            allMessagesConfirmedTcs.TrySetResult(true);
         }
     }
 
@@ -197,15 +197,15 @@ async Task HandlePublishConfirmsAsynchronously()
         IReadOnlyBasicProperties props = ea.BasicProperties;
         if (props.Headers is not null)
         {
-            object? maybeSeqNum = props.Headers[Constants.PublishSequenceNumberHeader];
-            if (maybeSeqNum is not null)
+            props.Headers.TryGetValue(Constants.PublishSequenceNumberHeader, out object? maybeSeqNum);
+            if (maybeSeqNum is long seqNum)
             {
-                sequenceNumber = BinaryPrimitives.ReadUInt64BigEndian((byte[])maybeSeqNum);
+                sequenceNumber = (ulong)seqNum;
             }
         }
 
         Console.WriteLine($"{DateTime.Now} [WARNING] message sequence number {sequenceNumber} has been basic.return-ed");
-        return CleanOutstandingConfirms(sequenceNumber, false);
+        return Task.CompletedTask; // the broker also acks returned messages, the ack handler cleans up
     };
 
     channel.BasicAcksAsync += (sender, ea) => CleanOutstandingConfirms(ea.DeliveryTag, ea.Multiple);
@@ -244,8 +244,14 @@ async Task HandlePublishConfirmsAsynchronously()
             // This will cause a basic.return, for fun
             rk = Guid.NewGuid().ToString();
         }
+        // with tracking disabled, add the sequence number header to correlate returns
+        var msgProps = new BasicProperties
+        {
+            Persistent = true,
+            Headers = new Dictionary<string, object?> { [Constants.PublishSequenceNumberHeader] = (long)nextPublishSeqNo }
+        };
         (ulong, ValueTask) data =
-            (nextPublishSeqNo, channel.BasicPublishAsync(exchange: string.Empty, routingKey: rk, body: body, mandatory: true, basicProperties: props));
+            (nextPublishSeqNo, channel.BasicPublishAsync(exchange: string.Empty, routingKey: rk, body: body, mandatory: true, basicProperties: msgProps));
         publishTasks.Add(data);
     }
 

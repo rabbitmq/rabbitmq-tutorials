@@ -4,6 +4,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Send", "Send\Send.csproj", 
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Receive", "Receive\Receive.csproj", "{37F1D7F4-58B1-4A1B-BE76-178A9D7A91E8}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OffsetTrackingSend", "OffsetTrackingSend\OffsetTrackingSend.csproj", "{DCB0FC39-E567-4A06-A6EB-7704126CC080}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OffsetTrackingReceive", "OffsetTrackingReceive\OffsetTrackingReceive.csproj", "{C90D5CC0-CDDF-48FC-A055-38E123FF4EA8}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -18,5 +22,13 @@ Global
 		{37F1D7F4-58B1-4A1B-BE76-178A9D7A91E8}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{37F1D7F4-58B1-4A1B-BE76-178A9D7A91E8}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{37F1D7F4-58B1-4A1B-BE76-178A9D7A91E8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DCB0FC39-E567-4A06-A6EB-7704126CC080}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DCB0FC39-E567-4A06-A6EB-7704126CC080}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DCB0FC39-E567-4A06-A6EB-7704126CC080}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DCB0FC39-E567-4A06-A6EB-7704126CC080}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C90D5CC0-CDDF-48FC-A055-38E123FF4EA8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C90D5CC0-CDDF-48FC-A055-38E123FF4EA8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C90D5CC0-CDDF-48FC-A055-38E123FF4EA8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C90D5CC0-CDDF-48FC-A055-38E123FF4EA8}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal

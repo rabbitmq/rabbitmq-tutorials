@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # End-to-end smoke tests for dotnet-amqp tutorials.
-# Requires: bash, dotnet 8+, RabbitMQ 4.x on localhost:5672 (guest/guest).
+# Requires: bash, .NET 10 SDK, RabbitMQ 4.x on localhost:5672 (guest/guest).
 # Does not start RabbitMQ; ensure the broker is already running.
 #
 # Usage:
