@@ -1,12 +1,13 @@
 #!/usr/bin/env python
 import os
 import sys
+import threading
 
 import pika
 
 
 def main():
-    connection = pika.BlockingConnection(
+    connection = pika.Connection(
         pika.ConnectionParameters(host="localhost"),
     )
     channel = connection.channel()
@@ -23,7 +24,10 @@ def main():
     )
 
     print(" [*] Waiting for messages. To exit press CTRL+C")
-    channel.start_consuming()
+    try:
+        threading.Event().wait()
+    finally:
+        connection.close()
 
 
 if __name__ == "__main__":

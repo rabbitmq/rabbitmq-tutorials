@@ -1,7 +1,9 @@
 #!/usr/bin/env python
+import threading
+
 import pika
 
-connection = pika.BlockingConnection(
+connection = pika.Connection(
     pika.ConnectionParameters(host="localhost"),
 )
 channel = connection.channel()
@@ -35,4 +37,7 @@ channel.basic_qos(prefetch_count=1)
 channel.basic_consume(queue="rpc_queue", on_message_callback=on_request)
 
 print(" [x] Awaiting RPC requests")
-channel.start_consuming()
+try:
+    threading.Event().wait()
+except KeyboardInterrupt:
+    connection.close()
