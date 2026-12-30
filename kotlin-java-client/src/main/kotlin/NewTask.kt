@@ -28,7 +28,7 @@ fun main(argv: Array<String>) {
     val connection = factory.newConnection()
     val channel = connection.createChannel()
 
-    channel.queueDeclare(NewTask.TASK_QUEUE_NAME, true, false, false, null)
+    channel.queueDeclare(NewTask.TASK_QUEUE_NAME, true, false, false, mapOf("x-queue-type" to "quorum"))
 
     val message = NewTask.getMessage(argv)
 

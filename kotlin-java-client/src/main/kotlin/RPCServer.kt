@@ -26,7 +26,7 @@ fun main(args: Array<String>) {
     val connection = factory.newConnection()
     val channel = connection.createChannel()
 
-    channel.queueDeclare(RPCServer.RPC_QUEUE_NAME, false, false, false, null)
+    channel.queueDeclare(RPCServer.RPC_QUEUE_NAME, true, false, false, mapOf("x-queue-type" to "quorum"))
 
     channel.basicQos(1)
 

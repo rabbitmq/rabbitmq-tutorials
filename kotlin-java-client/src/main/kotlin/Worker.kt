@@ -29,7 +29,7 @@ fun main(argv: Array<String>) {
     val connection = factory.newConnection()
     val channel = connection.createChannel()
 
-    channel.queueDeclare(Worker.TASK_QUEUE_NAME, true, false, false, null)
+    channel.queueDeclare(Worker.TASK_QUEUE_NAME, true, false, false, mapOf("x-queue-type" to "quorum"))
     println(" [*] Waiting for messages. To exit press CTRL+C")
 
     channel.basicQos(1)
