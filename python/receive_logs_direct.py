@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 import os
 import sys
-import threading
+import time
 
 import pika
 
@@ -41,7 +41,8 @@ def main():
     )
 
     try:
-        threading.Event().wait()
+        while connection.is_open:
+            time.sleep(1)
     finally:
         connection.close()
 

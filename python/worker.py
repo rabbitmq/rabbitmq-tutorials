@@ -1,5 +1,4 @@
 #!/usr/bin/env python
-import threading
 import time
 
 import pika
@@ -24,6 +23,7 @@ channel.basic_qos(prefetch_count=1)
 channel.basic_consume(queue="task_queue", on_message_callback=callback)
 
 try:
-    threading.Event().wait()
+    while connection.is_open:
+        time.sleep(1)
 except KeyboardInterrupt:
     connection.close()

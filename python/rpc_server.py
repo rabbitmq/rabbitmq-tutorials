@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-import threading
+import time
 
 import pika
 
@@ -38,6 +38,7 @@ channel.basic_consume(queue="rpc_queue", on_message_callback=on_request)
 
 print(" [x] Awaiting RPC requests")
 try:
-    threading.Event().wait()
+    while connection.is_open:
+        time.sleep(1)
 except KeyboardInterrupt:
     connection.close()

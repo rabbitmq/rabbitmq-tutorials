@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 import os
 import sys
-import threading
+import time
 
 import pika
 
@@ -25,7 +25,8 @@ def main():
 
     print(" [*] Waiting for messages. To exit press CTRL+C")
     try:
-        threading.Event().wait()
+        while connection.is_open:
+            time.sleep(1)
     finally:
         connection.close()
 
